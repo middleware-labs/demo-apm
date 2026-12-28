@@ -1,0 +1,11 @@
+services:
+  cpp-demo:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: https://${MW_UID:?set MW_UID in .env}.middleware.io:443
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_HEADERS: authorization=${MW_API_KEY:?set MW_API_KEY in .env}
+      OTEL_SERVICE_NAME: cpp-demo
+      OTEL_RESOURCE_ATTRIBUTES: service.version=1.0.0,deployment.environment=demo
